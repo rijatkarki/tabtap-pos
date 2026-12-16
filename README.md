@@ -1,36 +1,24 @@
 # TabTap | Restaurant POS
 
-TabTap is a Python desktop demo for taking dine-in and takeout orders. Staff can add items in the terminal, check the running total and complete an order without leaving the menu. Tkinter dialogs handle order type and loyalty enrollment.
+TabTap is a Python point-of-sale demo for restaurants. It brings order entry, checkout and customer rewards into one workflow. Each order produces an itemized receipt, and returning customers keep their rewards between visits.
 
-## Run it
+## How it works
 
-Use Python 3.11 or newer with Tkinter on a desktop. No third-party packages are required. Open a terminal in the project folder and run:
+- **Order entry** uses a terminal menu and Tkinter dialogs for dine-in and takeout orders.
+- **Checkout** applies eligible rewards and coupons before calculating tax.
+- **Customer records** use a Python dictionary backed by a local JSON file.
 
-~~~sh
-python tabtap.py
-~~~
+## Development
 
-On Windows you can also use `py tabtap.py`. Keep the terminal open for input.
+I used AI to help check my code for errors and refine checkout messages. The automated tests cover a first-order coupon, saved rewards and limits on discounts.
 
-## Try a takeout order
+Run from a desktop terminal with Python 3.11+ and Tkinter. No third-party packages are required.
 
-Choose takeout, then **Order Food**. Add one Chicken Dumplings and one Samosa. Select **Quick Pay** and skip loyalty for a guest checkout.
+| Task | Command |
+| --- | --- |
+| Start TabTap | `python tabtap.py` |
+| Run tests | `python -m unittest -v` |
 
-| Receipt | Amount |
-| --- | ---: |
-| Chicken Dumplings | $10.00 |
-| Samosa | $5.00 |
-| Tax (10%) | $1.50 |
-| **Total** | **$16.50** |
+## Demo limits
 
-The app saves an itemized receipt and exits. Run it again to start another order. Returning members can use a phone number and last name to access their rewards.
-
-## Tests
-
-Run `python -m unittest -v` to simulate checkout with a first-order coupon and check reward limits. The tests use fictional data and simulate the pop-up responses.
-
-## Scope and privacy
-
-This student project uses a fixed tax rate and does not process payments. Use fictional details only. The app stores customer records in `file1.json` and receipts in `TabTap_receipts.txt` as plain text in the working directory. Git ignores both files.
-
-Developed by Rijat Karki.
+TabTap uses a fixed 10% tax rate and does not process payments. Use fictional data only. Customer details and receipts are stored in plain text in `file1.json` and `TabTap_receipts.txt`. Git ignores both files.
