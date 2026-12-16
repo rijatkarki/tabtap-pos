@@ -1,0 +1,6 @@
+file1.json
+TabTap_receipts.txt
+__pycache__/
+*.pyc
+.venv/
+.env
